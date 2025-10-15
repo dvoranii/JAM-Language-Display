@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Language Display</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f5f5f5;
+      }
+
+      .container {
+        text-align: center;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        width: 90%;
+      }
+
+      h1 {
+        color: #333;
+        margin-bottom: 30px;
+      }
+
+      .radio-group {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        padding: 10px 15px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+      }
+
+      .radio-option:hover {
+        border-color: #b30838;
+      }
+
+      .radio-option input[type="radio"] {
+        margin: 0;
+      }
+
+      .radio-option.selected {
+        border-color: #b30838;
+        background-color: #f9f0f3;
+      }
+
+      #languageDisplay {
+        font-size: 24px;
+        font-weight: bold;
+        color: #b30838;
+        margin-top: 20px;
+        min-height: 36px;
+        padding: 10px;
+        border: 2px dashed #ddd;
+        border-radius: 5px;
+      }
+
+      .instructions {
+        color: #666;
+        font-size: 14px;
+        margin-top: 20px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Language Display</h1>
+
+      <div class="radio-group">
+        <label class="radio-option" id="englishOption">
+          <input type="radio" name="language" value="EN" />
+          English
+        </label>
+
+        <label class="radio-option" id="frenchOption">
+          <input type="radio" name="language" value="FR" />
+          French
+        </label>
+      </div>
+
+      <div id="languageDisplay">
+        <!-- Language will be displayed here -->
+      </div>
+
+      <div class="instructions">
+        Select a language using the radio buttons above. The selected language
+        will be displayed in the box.
+      </div>
+    </div>
+    <script>
+      // Single language variable as required
+      let language = ""; // Mutable variable that will be set to "EN" or "FR"
+
+      const languageDisplay = document.getElementById("languageDisplay");
+      const radioButtons = document.querySelectorAll('input[name="language"]');
+
+      // Function that uses the language variable to control display
+      function updateDisplay() {
+        if (language === "EN") {
+          languageDisplay.textContent = "English";
+        } else if (language === "FR") {
+          languageDisplay.textContent = "French";
+        } else {
+          languageDisplay.textContent = "";
+        }
+      }
+
+      // Event listeners - update the single language variable
+      radioButtons.forEach((radio) => {
+        radio.addEventListener("change", function () {
+          if (this.checked) {
+            language = this.value; // Set the language variable to "EN" or "FR"
+            updateDisplay(); // Use the language variable to control display
+          }
+        });
+      });
+
+      // Initialize
+      updateDisplay();
+    </script>
+  </body>
+</html>
